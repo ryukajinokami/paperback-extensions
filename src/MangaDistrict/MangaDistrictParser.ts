@@ -581,7 +581,7 @@ export class MangaDistrictParser {
     if (this.options.acceptWordPressReaderImages) return lower.includes('/wp-content/uploads/')
     if (lower.includes('/assets/publication/media/') || lower.includes('/wp-content/')) return false
 
-    return lower.includes('cdn.mangadistrict.com/publication/') && lower.includes('/chapter-')
+    return /^https:\/\/cdn\.mangadistrict\.com\/publication\/[^/?#]+\/(?:chapter-[^/?#]+|[a-f0-9]{32})\/[^/?#]+\.(?:jpg|jpeg|png|webp|gif|avif)(?:[?#].*)?$/.test(lower)
   }
 
   private chapterIdFromUrl(url: string): string | undefined {

@@ -397,3 +397,18 @@ test('Hentai Origines uses its own routes and parses public WordPress reader pag
   assert.equal(chapters[0]?.chapNum, 2)
   assert.equal(chapters[0]?.langCode, 'fr')
 })
+
+
+test('MangaDistrict accepts hashed chapter folders while excluding splash and unrelated images', () => {
+  const parser = new MangaDistrictParser('https://mangadistrict.com')
+  const image = 'https://cdn.mangadistrict.com/publication/manga_66ec36e5bb24a/77519ff14f840e6961a22a7873c96f74/HSG-43-(1).jpg'
+  const urls = [
+    'https://cdn.mangadistrict.com/assets/publication/media/image/000001.jpg',
+    image,
+    image,
+    'https://cdn.mangadistrict.com.evil.example/publication/example/chapter-43/001.jpg',
+    'https://cdn.mangadistrict.com/publication/example/covers/cover.jpg'
+  ]
+  const html = '<div class="reading-content">' + urls.map(url => `<img class="wp-manga-chapter-img" src="${url}">`).join('') + '</div>'
+  assert.deepEqual(parser.parseChapterDetails('hypnotist-security-guard', 'chapter-43', html).pages, [image])
+})
